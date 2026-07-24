@@ -91,7 +91,7 @@ Personalized Recommendations
 |--------|------------|
 | Frontend | Next.js, React |
 | Backend | FastAPI |
-| AI | OpenAI API |
+| AI | Groq API, Sarvam AI API |
 | Database | Supabase |
 | Authentication | Supabase Auth |
 | Deployment | Vercel |
