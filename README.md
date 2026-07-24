@@ -72,7 +72,7 @@ Next.js Frontend
 FastAPI Backend
     │
     ▼
-OpenAI API
+Groq API
     │
     ▼
 Eligibility Engine
