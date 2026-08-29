@@ -11,8 +11,8 @@ class GroqService:
             raise ValueError("GROQ_API_KEY not found in environment variables")
         
         self.client = Groq(api_key=api_key)
-        # Using a highly capable Llama 3 model available on Groq
-        self.model_id = "llama-3.3-70b-versatile"
+        # Using a highly capable model available on Groq
+        self.model_id = "openai/gpt-oss-120b"
 
     async def generate_question(self, field_name: str, field_description: str, profile: dict, language: str = "English", retry_context: str = ""):
         context = "\n".join([f"{k}: {v}" for k, v in profile.items() if v])
