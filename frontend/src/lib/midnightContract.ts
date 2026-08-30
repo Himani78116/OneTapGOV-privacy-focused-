@@ -18,6 +18,7 @@ import {
   createUnprovenCallTx,
   submitTxAsync,
 } from '@midnight-ntwrk/midnight-js-contracts';
+import { sampleSigningKey } from '@midnight-ntwrk/compact-runtime';
 // SDK types are too narrow for 1AM wallet API — use any at call sites
 
 // ---------------------------------------------------------------------------
@@ -299,7 +300,7 @@ export async function deployEligibilityContract(
   const compiledContract = await getCompiledContract();
   const witnesses = makeWitnesses();
 
-  const deployTxData = await createUnprovenDeployTx(
+  const deployTxData = await (createUnprovenDeployTx as any)(
     {
       zkConfigProvider: session.providers.zkConfigProvider,
       walletProvider: session.providers.walletProvider,
@@ -307,6 +308,7 @@ export async function deployEligibilityContract(
     {
       compiledContract: { ...compiledContract, witnesses },
       args: [],
+      signingKey: sampleSigningKey(),
     },
   );
 
