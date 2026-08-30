@@ -24,13 +24,15 @@ export default function AssistantPanel({ session, onProfileUpdate }) {
         initialized.current = true;
         setLoading(true);
         try {
+            const { loadProfileFromVault } = await import('../../lib/profileVault');
+            const profile = await loadProfileFromVault(session.user.id);
             const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${session.access_token}`,
                 },
-                body: JSON.stringify({}),
+                body: JSON.stringify({ profile: profile || {} }),
             });
             const data = await res.json();
             if (data.status === 'fully_completed') {
@@ -64,15 +66,26 @@ export default function AssistantPanel({ session, onProfileUpdate }) {
             setMissingField(null);
 
             try {
+                const { loadProfileFromVault } = await import('../../lib/profileVault');
+                const profile = await loadProfileFromVault(session.user.id);
                 const res = await fetch('/api/chat', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         Authorization: `Bearer ${session.access_token}`,
                     },
-                    body: JSON.stringify({ message: msg }),
+                    body: JSON.stringify({ message: msg, profile: profile || {} }),
                 });
                 const data = await res.json();
+
+                // Save extracted fields to vault
+                if (data.extracted_fields && Object.keys(data.extracted_fields).length > 0) {
+                    const { saveProfileToVault } = await import('../../lib/profileVault');
+                    await saveProfileToVault(session.user.id, {
+                        ...(profile || {}),
+                        ...data.extracted_fields,
+                    });
+                }
 
                 if (data.status === 'fully_completed') {
                     setCompleted(true);

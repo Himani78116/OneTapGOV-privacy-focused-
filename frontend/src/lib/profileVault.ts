@@ -133,23 +133,24 @@ export function toCanonicalProfile(
 export async function saveProfileToVault(
   userId: string,
   profile: Record<string, unknown>,
-): Promise<CanonicalProfile> {
-  const canonical = toCanonicalProfile(profile);
-  if (typeof window === 'undefined') return canonical;
-  localStorage.setItem(getVaultKey(userId), JSON.stringify(canonical));
-  return canonical;
+): Promise<Record<string, unknown>> {
+  if (typeof window === 'undefined') return profile;
+  // Store raw profile — preserve ALL fields including sector-specific ones
+  // (institution_details, academic_performance, crops, etc.)
+  localStorage.setItem(getVaultKey(userId), JSON.stringify(profile));
+  return profile;
 }
 
 export async function loadProfileFromVault(
   userId: string,
-): Promise<CanonicalProfile | null> {
+): Promise<Record<string, unknown> | null> {
   if (!userId || typeof window === 'undefined') return null;
   const stored = localStorage.getItem(getVaultKey(userId));
   if (!stored) return null;
 
   try {
-    const parsed = JSON.parse(stored) as Record<string, unknown>;
-    return toCanonicalProfile(parsed);
+    // Return raw stored data — no transformation, no field dropping
+    return JSON.parse(stored) as Record<string, unknown>;
   } catch {
     return null;
   }

@@ -20,8 +20,27 @@ export async function connectToPreprodWallet(network = 'preprod'): Promise<Midni
     throw new Error('1AM wallet not detected. Install the Midnight 1AM browser extension first.');
   }
 
-  const api = await wallet.connect(network);
-  return api as MidnightWalletApi;
+  // Try connecting with the requested network first
+  try {
+    const api = await wallet.connect(network);
+    return api as MidnightWalletApi;
+  } catch (e: any) {
+    // If network mismatch, try to detect the wallet's actual network
+    if (e?.message?.includes('mismatch') || e?.message?.includes('network')) {
+      console.warn(`Network mismatch on ${network}, trying to detect wallet network...`);
+      // Try common networks
+      for (const net of ['mainnet', 'preprod', 'preview']) {
+        try {
+          const api = await wallet.connect(net);
+          console.log(`Connected on ${net}`);
+          return api as MidnightWalletApi;
+        } catch {
+          continue;
+        }
+      }
+    }
+    throw e;
+  }
 }
 
 export async function getWalletAddress(api?: MidnightWalletApi): Promise<string | null> {
