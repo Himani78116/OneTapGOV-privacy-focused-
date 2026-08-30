@@ -16,44 +16,22 @@ export default function Dashboard() {
 
   const loadProfile = useCallback(async (userId) => {
     try {
-      const [basicRes, profileRes] = await Promise.all([
-        supabase.from('user_basic_info').select('*').eq('user_id', userId).maybeSingle(),
-        supabase.from('profiles').select('full_name, preferred_language').eq('id', userId).maybeSingle(),
-      ]);
-
+      const { loadProfileFromVault, toCanonicalProfile } = await import('@/lib/profileVault');
+      const vaultProfile = await loadProfileFromVault(userId);
       const merged = {
-        ...(basicRes.data || {}),
-        full_name: profileRes.data?.full_name || '',
-        preferred_language:
-          profileRes.data?.preferred_language ||
-          basicRes.data?.preferred_language ||
-          'English',
+        ...(vaultProfile || {}),
+        full_name: '',
+        preferred_language: vaultProfile?.preferred_language || 'English',
       };
 
-      // Load sector-specific profile if sector is known
-      const sector = (merged.sector || '').toLowerCase();
-      if (sector.includes('farmer') || sector.includes('agriculture')) {
-        const r = await supabase
-          .from('farmer_profile')
-          .select('*')
-          .eq('user_id', userId)
-          .maybeSingle();
-        if (r.data) Object.assign(merged, r.data);
-      } else if (sector.includes('student') || sector.includes('education')) {
-        const r = await supabase
-          .from('student_profile')
-          .select('*')
-          .eq('user_id', userId)
-          .maybeSingle();
-        if (r.data) Object.assign(merged, r.data);
-      } else if (sector.includes('women') || sector.includes('woman')) {
-        const r = await supabase
-          .from('women_profile')
-          .select('*')
-          .eq('user_id', userId)
-          .maybeSingle();
-        if (r.data) Object.assign(merged, r.data);
-      }
+      const { data: profileRes } = await supabase
+        .from('profiles')
+        .select('full_name, preferred_language')
+        .eq('id', userId)
+        .maybeSingle();
+
+      if (profileRes?.full_name) merged.full_name = profileRes.full_name;
+      if (profileRes?.preferred_language) merged.preferred_language = profileRes.preferred_language;
 
       setProfile(merged);
     } catch (e) {

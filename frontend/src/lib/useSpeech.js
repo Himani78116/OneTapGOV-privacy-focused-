@@ -15,8 +15,6 @@ const LANG_MAP = {
   "Gujarati": "gu-IN"
 };
 
-const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-
 // Track the currently playing SARVAM audio element for cancellation
 let sarvamAudioRef = null;
 
@@ -96,7 +94,7 @@ const speakWithSarvam = async (text, language) => {
   console.log(`[SARVAM] Requesting TTS for language: "${language}"`);
   
   try {
-    const res = await fetch(`${backendUrl}/tts`, {
+    const res = await fetch('/api/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text, language }),

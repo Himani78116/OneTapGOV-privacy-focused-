@@ -75,3 +75,14 @@ backend/Dockerfile
 *.tsbuildinfo
 next-env.d.ts
 .aider*
+
+# AI agent files
+AGENTS.md
+.cursor/
+.agents/
+.github/
+Midnight-skills/
+skills-lock.json
+
+# env files (catch-all)
+*.env.local

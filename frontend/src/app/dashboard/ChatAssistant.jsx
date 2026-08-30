@@ -24,16 +24,8 @@ export default function AssistantPanel({ session, onProfileUpdate }) {
         initialized.current = true;
         setLoading(true);
 
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-        const finalUrl = backendUrl ? `${backendUrl}/chat` : '/chat';
-        console.log('AssistantPanel fetchInitial - NEXT_PUBLIC_BACKEND_URL:', backendUrl);
-        console.log('AssistantPanel fetchInitial - requesting:', finalUrl);
-        if (!backendUrl) {
-            console.warn('AssistantPanel: NEXT_PUBLIC_BACKEND_URL is undefined — check .env.local and restart the dev server.');
-        }
-
         try {
-            const res = await fetch(finalUrl, {
+            const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -79,16 +71,8 @@ export default function AssistantPanel({ session, onProfileUpdate }) {
             setLoading(true);
             setMissingField(null);
 
-            const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-            const finalUrl = backendUrl ? `${backendUrl}/chat` : '/chat';
-            console.log('AssistantPanel sendMessage - NEXT_PUBLIC_BACKEND_URL:', backendUrl);
-            console.log('AssistantPanel sendMessage - requesting:', finalUrl);
-            if (!backendUrl) {
-                console.warn('AssistantPanel: NEXT_PUBLIC_BACKEND_URL is undefined — check .env.local and restart the dev server.');
-            }
-
             try {
-                const res = await fetch(finalUrl, {
+                const res = await fetch('/api/chat', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

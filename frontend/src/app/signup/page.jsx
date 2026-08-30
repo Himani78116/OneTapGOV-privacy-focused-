@@ -77,21 +77,7 @@ export default function SignupPage() {
         console.error("Profile creation failed", profileError);
       }
 
-      // Also create user_basic_info record so dashboard can load without crashing
-      const { error: basicInfoError } = await supabase
-        .from('user_basic_info')
-        .insert([
-          {
-            user_id: data.user.id,
-            preferred_language: form.preferred_language,
-          }
-        ]);
-
-      if (basicInfoError) {
-        console.error("user_basic_info creation failed", basicInfoError);
-      }
-
-      // Redirect to dashboard on success
+      // Redirect to dashboard on success. Matching data stays in the browser vault only.
       router.push("/dashboard");
     } catch (err) {
       setError("Something went wrong. Please try again.");

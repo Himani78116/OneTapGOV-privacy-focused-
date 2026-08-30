@@ -1,0 +1,315 @@
+{
+  "compiler-version": "0.34.0",
+  "language-version": "0.26.0",
+  "runtime-version": "0.19.0",
+  "circuits": [
+    {
+      "name": "evaluateEligibility",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "name": "getProfile",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "Profile",
+        "elements": [
+          {
+            "name": "age",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 119
+            }
+          },
+          {
+            "name": "income",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 999999999
+            }
+          },
+          {
+            "name": "percentage",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 99
+            }
+          },
+          {
+            "name": "landholdingHectares",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 9999
+            }
+          },
+          {
+            "name": "isFarmer",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isStudent",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isWoman",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isWorker",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isMinority",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isST",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isSC",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isOBC",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isEntrepreneur",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "parentExServiceman",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "isFirstOrSecondChild",
+            "type": {
+              "type-name": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "getProfileNonce",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "userSecret",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    }
+  ],
+  "contracts": [
+  ],
+  "ledger": [
+    {
+      "name": "schemeRules",
+      "index": 0,
+      "exported": true,
+      "storage": "Map",
+      "key": {
+        "type-name": "Uint",
+        "maxval": 65535
+      },
+      "value": {
+        "type-name": "Struct",
+        "name": "SchemeRule",
+        "elements": [
+          {
+            "name": "enabled",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireFarmer",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireStudent",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireWoman",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireWorker",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireMinority",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireST",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireSC",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireOBC",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireEntrepreneur",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireParentExServiceman",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "requireFirstOrSecondChild",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "hasMaxIncome",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "maxIncome",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 999999999
+            }
+          },
+          {
+            "name": "hasMinPercentage",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "minPercentage",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 99
+            }
+          },
+          {
+            "name": "hasAgeMin",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "ageMin",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 119
+            }
+          },
+          {
+            "name": "hasAgeMax",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "ageMax",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 119
+            }
+          },
+          {
+            "name": "hasLandMax",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "landMax",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 9999
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "matchCommitments",
+      "index": 1,
+      "exported": true,
+      "storage": "Map",
+      "key": {
+        "type-name": "Bytes",
+        "length": 32
+      },
+      "value": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    }
+  ]
+}

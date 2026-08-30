@@ -34,17 +34,14 @@ export default function DocumentChecklist({ scheme, userDocs: initialDocs, onUpd
                 data: { session },
             } = await supabase.auth.getSession();
             if (session) {
-                await fetch(
-                    `${process.env.NEXT_PUBLIC_BACKEND_URL}/schemes/update-documents`,
-                    {
+                await fetch('/api/schemes/update-documents', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
                             Authorization: `Bearer ${session.access_token}`,
                         },
                         body: JSON.stringify({ documents: held }),
-                    }
-                );
+                    });
                 onUpdate?.(held);
             }
         } catch (e) {

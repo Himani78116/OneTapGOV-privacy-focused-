@@ -1,0 +1,915 @@
+pragma language_version >= 0.26;
+
+import CompactStandardLibrary;
+
+struct Profile {
+  age: Uint<0..120>,
+  income: Uint<0..1000000000>,
+  percentage: Uint<0..100>,
+  landholdingHectares: Uint<0..10000>,
+  isFarmer: Boolean,
+  isStudent: Boolean,
+  isWoman: Boolean,
+  isWorker: Boolean,
+  isMinority: Boolean,
+  isST: Boolean,
+  isSC: Boolean,
+  isOBC: Boolean,
+  isEntrepreneur: Boolean,
+  parentExServiceman: Boolean,
+  isFirstOrSecondChild: Boolean
+}
+
+struct SchemeRule {
+  enabled: Boolean,
+  requireFarmer: Boolean,
+  requireStudent: Boolean,
+  requireWoman: Boolean,
+  requireWorker: Boolean,
+  requireMinority: Boolean,
+  requireST: Boolean,
+  requireSC: Boolean,
+  requireOBC: Boolean,
+  requireEntrepreneur: Boolean,
+  requireParentExServiceman: Boolean,
+  requireFirstOrSecondChild: Boolean,
+  hasMaxIncome: Boolean,
+  maxIncome: Uint<0..1000000000>,
+  hasMinPercentage: Boolean,
+  minPercentage: Uint<0..100>,
+  hasAgeMin: Boolean,
+  ageMin: Uint<0..120>,
+  hasAgeMax: Boolean,
+  ageMax: Uint<0..120>,
+  hasLandMax: Boolean,
+  landMax: Uint<0..10000>
+}
+
+export ledger schemeRules: Map<Uint<16>, SchemeRule>;
+export ledger matchCommitments: Map<Bytes<32>, Bytes<32>>;
+
+witness getProfile(): Profile;
+witness getProfileNonce(): Bytes<32>;
+witness userSecret(): Bytes<32>;
+
+constructor() {
+  const r0 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r1 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r2 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r3 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r4 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r5 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: true,
+    ageMin: 18,
+    hasAgeMax: true,
+    ageMax: 40,
+    hasLandMax: true,
+    landMax: 2
+  };
+  const r6 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r7 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r8 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r9 = SchemeRule {
+    enabled: true,
+    requireFarmer: true,
+    requireStudent: false,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r10 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: true,
+    maxIncome: 250000,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r11 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: true,
+    maxIncome: 800000,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r12 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: true,
+    minPercentage: 80,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r13 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: true,
+    minPercentage: 85,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r14 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: true,
+    maxIncome: 600000,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r15 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: true,
+    maxIncome: 350000,
+    hasMinPercentage: true,
+    minPercentage: 55,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r16 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: true,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: true,
+    maxIncome: 250000,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r17 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: true,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: true,
+    maxIncome: 200000,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r18 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: false,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: true,
+    maxIncome: 800000,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r19 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: true,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r20 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: false,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r21 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: false,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: true,
+    maxIncome: 800000,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r22 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: false,
+    requireWoman: true,
+    requireWorker: true,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r23 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: false,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r24 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: false,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: true,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r25 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: false,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r26 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: false,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: true,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r27 = SchemeRule {
+    enabled: true,
+    requireFarmer: false,
+    requireStudent: false,
+    requireWoman: true,
+    requireWorker: false,
+    requireMinority: false,
+    requireST: false,
+    requireSC: false,
+    requireOBC: false,
+    requireEntrepreneur: false,
+    requireParentExServiceman: false,
+    requireFirstOrSecondChild: false,
+    hasMaxIncome: false,
+    maxIncome: 0,
+    hasMinPercentage: false,
+    minPercentage: 0,
+    hasAgeMin: false,
+    ageMin: 0,
+    hasAgeMax: false,
+    ageMax: 0,
+    hasLandMax: false,
+    landMax: 0
+  };
+  const r28 = SchemeRule { enabled: false, requireFarmer: false, requireStudent: false, requireWoman: false, requireWorker: false, requireMinority: false, requireST: false, requireSC: false, requireOBC: false, requireEntrepreneur: false, requireParentExServiceman: false, requireFirstOrSecondChild: false, hasMaxIncome: false, maxIncome: 0, hasMinPercentage: false, minPercentage: 0, hasAgeMin: false, ageMin: 0, hasAgeMax: false, ageMax: 0, hasLandMax: false, landMax: 0 };
+  const r29 = SchemeRule { enabled: false, requireFarmer: false, requireStudent: false, requireWoman: false, requireWorker: false, requireMinority: false, requireST: false, requireSC: false, requireOBC: false, requireEntrepreneur: false, requireParentExServiceman: false, requireFirstOrSecondChild: false, hasMaxIncome: false, maxIncome: 0, hasMinPercentage: false, minPercentage: 0, hasAgeMin: false, ageMin: 0, hasAgeMax: false, ageMax: 0, hasLandMax: false, landMax: 0 };
+  const r30 = SchemeRule { enabled: false, requireFarmer: false, requireStudent: false, requireWoman: false, requireWorker: false, requireMinority: false, requireST: false, requireSC: false, requireOBC: false, requireEntrepreneur: false, requireParentExServiceman: false, requireFirstOrSecondChild: false, hasMaxIncome: false, maxIncome: 0, hasMinPercentage: false, minPercentage: 0, hasAgeMin: false, ageMin: 0, hasAgeMax: false, ageMax: 0, hasLandMax: false, landMax: 0 };
+  const r31 = SchemeRule { enabled: false, requireFarmer: false, requireStudent: false, requireWoman: false, requireWorker: false, requireMinority: false, requireST: false, requireSC: false, requireOBC: false, requireEntrepreneur: false, requireParentExServiceman: false, requireFirstOrSecondChild: false, hasMaxIncome: false, maxIncome: 0, hasMinPercentage: false, minPercentage: 0, hasAgeMin: false, ageMin: 0, hasAgeMax: false, ageMax: 0, hasLandMax: false, landMax: 0 };
+
+  schemeRules.insert(disclose(0 as Uint<16>), disclose(r0));
+  schemeRules.insert(disclose(1 as Uint<16>), disclose(r1));
+  schemeRules.insert(disclose(2 as Uint<16>), disclose(r2));
+  schemeRules.insert(disclose(3 as Uint<16>), disclose(r3));
+  schemeRules.insert(disclose(4 as Uint<16>), disclose(r4));
+  schemeRules.insert(disclose(5 as Uint<16>), disclose(r5));
+  schemeRules.insert(disclose(6 as Uint<16>), disclose(r6));
+  schemeRules.insert(disclose(7 as Uint<16>), disclose(r7));
+  schemeRules.insert(disclose(8 as Uint<16>), disclose(r8));
+  schemeRules.insert(disclose(9 as Uint<16>), disclose(r9));
+  schemeRules.insert(disclose(10 as Uint<16>), disclose(r10));
+  schemeRules.insert(disclose(11 as Uint<16>), disclose(r11));
+  schemeRules.insert(disclose(12 as Uint<16>), disclose(r12));
+  schemeRules.insert(disclose(13 as Uint<16>), disclose(r13));
+  schemeRules.insert(disclose(14 as Uint<16>), disclose(r14));
+  schemeRules.insert(disclose(15 as Uint<16>), disclose(r15));
+  schemeRules.insert(disclose(16 as Uint<16>), disclose(r16));
+  schemeRules.insert(disclose(17 as Uint<16>), disclose(r17));
+  schemeRules.insert(disclose(18 as Uint<16>), disclose(r18));
+  schemeRules.insert(disclose(19 as Uint<16>), disclose(r19));
+  schemeRules.insert(disclose(20 as Uint<16>), disclose(r20));
+  schemeRules.insert(disclose(21 as Uint<16>), disclose(r21));
+  schemeRules.insert(disclose(22 as Uint<16>), disclose(r22));
+  schemeRules.insert(disclose(23 as Uint<16>), disclose(r23));
+  schemeRules.insert(disclose(24 as Uint<16>), disclose(r24));
+  schemeRules.insert(disclose(25 as Uint<16>), disclose(r25));
+  schemeRules.insert(disclose(26 as Uint<16>), disclose(r26));
+  schemeRules.insert(disclose(27 as Uint<16>), disclose(r27));
+  schemeRules.insert(disclose(28 as Uint<16>), disclose(r28));
+  schemeRules.insert(disclose(29 as Uint<16>), disclose(r29));
+  schemeRules.insert(disclose(30 as Uint<16>), disclose(r30));
+  schemeRules.insert(disclose(31 as Uint<16>), disclose(r31));
+}
+
+pure circuit schemeMatches(rule: SchemeRule, p: Profile): Boolean {
+  if (!rule.enabled) {
+    return false;
+  }
+
+  if (rule.requireFarmer && !p.isFarmer) {
+    return false;
+  }
+
+  if (rule.requireStudent && !p.isStudent) {
+    return false;
+  }
+
+  if (rule.requireWoman && !p.isWoman) {
+    return false;
+  }
+
+  if (rule.requireWorker && !p.isWorker) {
+    return false;
+  }
+
+  if (rule.requireMinority && !p.isMinority) {
+    return false;
+  }
+
+  if (rule.requireST && !p.isST) {
+    return false;
+  }
+
+  if (rule.requireSC && !p.isSC) {
+    return false;
+  }
+
+  if (rule.requireOBC && !p.isOBC) {
+    return false;
+  }
+
+  if (rule.requireEntrepreneur && !p.isEntrepreneur) {
+    return false;
+  }
+
+  if (rule.requireParentExServiceman && !p.parentExServiceman) {
+    return false;
+  }
+
+  if (rule.requireFirstOrSecondChild && !p.isFirstOrSecondChild) {
+    return false;
+  }
+
+  if (rule.hasMaxIncome && p.income > rule.maxIncome) {
+    return false;
+  }
+
+  if (rule.hasMinPercentage && p.percentage < rule.minPercentage) {
+    return false;
+  }
+
+  if (rule.hasAgeMin && p.age < rule.ageMin) {
+    return false;
+  }
+
+  if (rule.hasAgeMax && p.age > rule.ageMax) {
+    return false;
+  }
+
+  if (rule.hasLandMax && p.landholdingHectares > rule.landMax) {
+    return false;
+  }
+
+  return true;
+}
+
+export circuit evaluateEligibility(): [] {
+  const p = getProfile();
+  const nonce = getProfileNonce();
+  const sk = userSecret();
+  const pk = persistentHash<Vector<2, Bytes<32>>>([pad(32, "onetapgov:user:pk:v1"), sk]);
+
+  const r0 = schemeRules.lookup(disclose(0 as Uint<16>));
+  const r1 = schemeRules.lookup(disclose(1 as Uint<16>));
+  const r2 = schemeRules.lookup(disclose(2 as Uint<16>));
+  const r3 = schemeRules.lookup(disclose(3 as Uint<16>));
+  const r4 = schemeRules.lookup(disclose(4 as Uint<16>));
+  const r5 = schemeRules.lookup(disclose(5 as Uint<16>));
+  const r6 = schemeRules.lookup(disclose(6 as Uint<16>));
+  const r7 = schemeRules.lookup(disclose(7 as Uint<16>));
+  const r8 = schemeRules.lookup(disclose(8 as Uint<16>));
+  const r9 = schemeRules.lookup(disclose(9 as Uint<16>));
+  const r10 = schemeRules.lookup(disclose(10 as Uint<16>));
+  const r11 = schemeRules.lookup(disclose(11 as Uint<16>));
+  const r12 = schemeRules.lookup(disclose(12 as Uint<16>));
+  const r13 = schemeRules.lookup(disclose(13 as Uint<16>));
+  const r14 = schemeRules.lookup(disclose(14 as Uint<16>));
+  const r15 = schemeRules.lookup(disclose(15 as Uint<16>));
+  const r16 = schemeRules.lookup(disclose(16 as Uint<16>));
+  const r17 = schemeRules.lookup(disclose(17 as Uint<16>));
+  const r18 = schemeRules.lookup(disclose(18 as Uint<16>));
+  const r19 = schemeRules.lookup(disclose(19 as Uint<16>));
+  const r20 = schemeRules.lookup(disclose(20 as Uint<16>));
+  const r21 = schemeRules.lookup(disclose(21 as Uint<16>));
+  const r22 = schemeRules.lookup(disclose(22 as Uint<16>));
+  const r23 = schemeRules.lookup(disclose(23 as Uint<16>));
+  const r24 = schemeRules.lookup(disclose(24 as Uint<16>));
+  const r25 = schemeRules.lookup(disclose(25 as Uint<16>));
+  const r26 = schemeRules.lookup(disclose(26 as Uint<16>));
+  const r27 = schemeRules.lookup(disclose(27 as Uint<16>));
+  const r28 = schemeRules.lookup(disclose(28 as Uint<16>));
+  const r29 = schemeRules.lookup(disclose(29 as Uint<16>));
+  const r30 = schemeRules.lookup(disclose(30 as Uint<16>));
+  const r31 = schemeRules.lookup(disclose(31 as Uint<16>));
+
+  const bits: Vector<32, Boolean> = [
+    schemeMatches(r0, p),
+    schemeMatches(r1, p),
+    schemeMatches(r2, p),
+    schemeMatches(r3, p),
+    schemeMatches(r4, p),
+    schemeMatches(r5, p),
+    schemeMatches(r6, p),
+    schemeMatches(r7, p),
+    schemeMatches(r8, p),
+    schemeMatches(r9, p),
+    schemeMatches(r10, p),
+    schemeMatches(r11, p),
+    schemeMatches(r12, p),
+    schemeMatches(r13, p),
+    schemeMatches(r14, p),
+    schemeMatches(r15, p),
+    schemeMatches(r16, p),
+    schemeMatches(r17, p),
+    schemeMatches(r18, p),
+    schemeMatches(r19, p),
+    schemeMatches(r20, p),
+    schemeMatches(r21, p),
+    schemeMatches(r22, p),
+    schemeMatches(r23, p),
+    schemeMatches(r24, p),
+    schemeMatches(r25, p),
+    schemeMatches(r26, p),
+    schemeMatches(r27, p),
+    schemeMatches(r28, p),
+    schemeMatches(r29, p),
+    schemeMatches(r30, p),
+    schemeMatches(r31, p)
+  ];
+
+  const commitment = persistentCommit<Vector<32, Boolean>>(bits, nonce);
+  matchCommitments.insert(disclose(pk), disclose(commitment));
+}

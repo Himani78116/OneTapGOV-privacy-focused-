@@ -14,44 +14,40 @@ export default function ChatPage() {
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, []);
 
   useEffect(() => {
     scrollToBottom();
   }, [messages, scrollToBottom]);
 
-  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;                                                                                              
-                                                                                                                                                       
-  const fetchInitialQuestion = useCallback(async (token) => {                                                                                          
-    setLoading(true);                                                                                                                                  
-    try {                                                                                                                                              
-      const res = await fetch(`${backendUrl}/chat`, {                                                                                                  
-        method: 'POST',                                                                                                                                
-        headers: {                                                                                                                                     
-          'Content-Type': 'application/json',                                                                                                          
-          'Authorization': `Bearer ${token}`                                                                                                           
-        },                                                                                                                                             
-        body: JSON.stringify({})                                                                                                                       
-      }); 
+  const fetchInitialQuestion = useCallback(async (token) => {
+    setLoading(true);
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ currentField: 'profile' }),
+      });
+
       const data = await res.json();
       if (data.question) {
         setMessages([{ role: 'assistant', content: data.question }]);
         const lang = data.preferred_language || userLanguage;
-        if (data.preferred_language) {
-          setUserLanguage(data.preferred_language);
-        }
+        if (data.preferred_language) setUserLanguage(data.preferred_language);
         speak(data.question, lang);
       }
     } catch (error) {
-      console.error("Failed to fetch initial question", error);
+      console.error('Failed to fetch initial question', error);
     } finally {
       setLoading(false);
     }
   }, [speak, userLanguage]);
 
   useEffect(() => {
-    // Get session on mount
     supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
       setSession(currentSession);
       if (currentSession) fetchInitialQuestion(currentSession.access_token);
@@ -62,9 +58,7 @@ export default function ChatPage() {
     });
 
     return () => {
-        if (subscription && subscription.unsubscribe) {
-            subscription.unsubscribe();
-        }
+      if (subscription && subscription.unsubscribe) subscription.unsubscribe();
     };
   }, [fetchInitialQuestion]);
 
@@ -73,35 +67,37 @@ export default function ChatPage() {
     if (!messageToSend.trim() || !session) return;
 
     const userMessage = { role: 'user', content: messageToSend };
-    setMessages(prev => [...prev, userMessage]);
+    setMessages((prev) => [...prev, userMessage]);
     setInputText('');
-    setLoading(true);                                                                                                                                  
-                                                                                                                                                       
-    try {                                                                                                                                              
-      const res = await fetch(`${backendUrl}/chat`, {                                                                                                  
-        method: 'POST',                                                                                                                                
-        headers: {                                                                                                                                     
-          'Content-Type': 'application/json',                                                                                                          
-          'Authorization': `Bearer ${session.access_token}`                                                                                            
-        },                                                                                                                                             
-        body: JSON.stringify({ message: messageToSend })                                                                                               
-      });                                                                                                                                              
-                                                                                                                                                       
-      const data = await res.json(); 
-      
-      if (data.question) {
-        setMessages(prev => [...prev, { role: 'assistant', content: data.question }]);
-        
-        const lang = data.preferred_language || userLanguage;
-        if (data.preferred_language) {
-            setUserLanguage(data.preferred_language);
-        }
+    setLoading(true);
 
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ message: messageToSend, currentField: 'profile' }),
+      });
+
+      const data = await res.json();
+
+      if (data.extracted_fields && Object.keys(data.extracted_fields).length > 0) {
+        const { saveProfileToVault, loadProfileFromVault } = await import('@/lib/profileVault');
+        const existing = (await loadProfileFromVault(session.user.id)) || {};
+        await saveProfileToVault(session.user.id, { ...existing, ...data.extracted_fields });
+      }
+
+      if (data.question) {
+        setMessages((prev) => [...prev, { role: 'assistant', content: data.question }]);
+        const lang = data.preferred_language || userLanguage;
+        if (data.preferred_language) setUserLanguage(data.preferred_language);
         speak(data.question, lang);
       }
     } catch (error) {
-      console.error("Error sending message", error);
-      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I'm having trouble connecting to the server." }]);
+      console.error('Error sending message', error);
+      setMessages((prev) => [...prev, { role: 'assistant', content: "Sorry, I'm having trouble connecting to the server." }]);
     } finally {
       setLoading(false);
     }
@@ -119,19 +115,15 @@ export default function ChatPage() {
 
   return (
     <div className="flex flex-col h-screen bg-gray-50">
-      {/* Header */}
       <header className="bg-white border-b p-4 shadow-sm">
         <h1 className="text-xl font-bold text-blue-600">OneTapGov Assistant</h1>
       </header>
 
-      {/* Chat Messages */}
       <main className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.map((msg, i) => (
           <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div className={`max-w-[80%] p-3 rounded-lg shadow-sm ${
-              msg.role === 'user' 
-                ? 'bg-blue-600 text-white rounded-br-none' 
-                : 'bg-white text-gray-800 border rounded-bl-none'
+              msg.role === 'user' ? 'bg-blue-600 text-white rounded-br-none' : 'bg-white text-gray-800 border rounded-bl-none'
             }`}>
               {msg.content}
             </div>
@@ -139,26 +131,23 @@ export default function ChatPage() {
         ))}
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-white border p-3 rounded-lg shadow-sm animate-pulse">
-              Typing...
-            </div>
+            <div className="bg-white border p-3 rounded-lg shadow-sm animate-pulse">Typing...</div>
           </div>
         )}
         <div ref={messagesEndRef} />
       </main>
 
-      {/* Input Area */}
       <footer className="bg-white border-t p-4">
         <div className="max-w-4xl mx-auto flex gap-2">
           <input
             type="text"
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+            onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
             placeholder="Type your message..."
             className="flex-1 border rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          
+
           <button
             onClick={handleVoiceInput}
             className={`p-3 rounded-full transition-colors ${
