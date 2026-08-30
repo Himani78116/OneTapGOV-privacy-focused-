@@ -90,3 +90,19 @@ Runs at  http://localhost:8000
 4. Show your eligible schemes
 
 Without the wallet installed, it won't work.
+
+
+
+Install it from here:
+
+https://1am.dev
+1. Go to the website
+2. Click "Install" or "Get the Extension"
+3. Add to Chrome
+4. After installing, open the extension and select preprod network
+5. Then refresh your app page and check again:
+
+// js
+window.midnight?.['1am']
+
+It should return an object once installed and connected.

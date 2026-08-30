@@ -51,8 +51,8 @@ export type MidnightSession = {
     publicDataProvider: any;
     zkConfigProvider: FetchZkConfigProvider<any>;
     proofProvider: { proveTx: (unprovenTx: any, config: any) => Promise<any> };
-    walletProvider: WalletProvider;
-    midnightProvider: MidnightProvider;
+    walletProvider: any;
+    midnightProvider: any;
   };
   unshieldedAddress: string;
 };
@@ -214,11 +214,12 @@ async function getCompiledContract() {
   if (compiledContractCache) return compiledContractCache;
 
   const { CompiledContract } = await import('@midnight-ntwrk/compact-js');
-  const { Contract } = await import('../contract/onetapgov-eligibility/contract');
+  const contractModule = await import('../contract/onetapgov-eligibility/contract');
+  const ContractClass: any = contractModule.Contract as any;
 
-  compiledContractCache = CompiledContract.make('OneTapGOV Eligibility', Contract).pipe(
+  compiledContractCache = (CompiledContract.make as any)('OneTapGOV Eligibility', ContractClass).pipe(
     CompiledContract.withVacantWitnesses,
-    CompiledContract.withCompiledFileAssets('./contract/onetapgov-eligibility'),
+    (CompiledContract.withCompiledFileAssets as any)('./contract/onetapgov-eligibility'),
   ) as any;
 
   return compiledContractCache;
