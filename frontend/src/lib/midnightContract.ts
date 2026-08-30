@@ -293,6 +293,17 @@ function makeWitnesses(userSecretHex?: string) {
 // ---------------------------------------------------------------------------
 
 const CONTRACT_ADDRESS_KEY = 'onetapgov:contractAddress';
+const SIGNING_KEY_KEY = 'onetapgov:signingKey';
+
+function getOrCreateSigningKey(): string {
+  if (typeof window === 'undefined') return (sampleSigningKey() as any).value ?? '';
+  const existing = localStorage.getItem(SIGNING_KEY_KEY);
+  if (existing) return existing;
+  const sk = sampleSigningKey() as any;
+  const hex = sk.value ?? sk;
+  localStorage.setItem(SIGNING_KEY_KEY, hex);
+  return hex;
+}
 
 export async function deployEligibilityContract(
   session: MidnightSession,
@@ -308,7 +319,7 @@ export async function deployEligibilityContract(
     {
       compiledContract: { ...compiledContract, witnesses },
       args: [],
-      signingKey: sampleSigningKey(),
+      signingKey: getOrCreateSigningKey(),
     },
   );
 
