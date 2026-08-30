@@ -317,7 +317,7 @@ export async function deployEligibilityContract(
       walletProvider: session.providers.walletProvider,
     },
     {
-      compiledContract: { ...compiledContract, witnesses },
+      compiledContract: { ...compiledContract, ...witnesses },
       args: [],
       signingKey: getOrCreateSigningKey(),
     },
@@ -356,7 +356,7 @@ export async function callEvaluateEligibility(
   const witnesses = makeWitnesses();
 
   const callTxData = await createUnprovenCallTx(session.providers as any, {
-    compiledContract: { ...compiledContract, witnesses },
+    compiledContract: { ...compiledContract, ...witnesses },
     contractAddress,
     circuitId: 'evaluateEligibility',
     args: [],
